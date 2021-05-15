@@ -116,4 +116,134 @@ public class EntryPoint
 - we can also have static methods
 - static methods cannot use members of the class unless they are static
 - `this` keyword is unavailable inside static method and it makes sense as static members donot depend on instance of the class and we can use them without instantiating a class
-- `static` methods are used as utility methods
+- `static` methods are used as utility methods, they do something that is independent of the instance of a class
+
+Note: We can pass object/specific instance of the class as an argument to `static` class and utilize the values of that specific instance/object inside `static` class if required, in this way we can use non staic fileds of the object/instance passed as an argument but this makes static methods dependent on passed arguments and defeats whole purpose of static method.
+
+```C#
+public class Warrior
+{
+    private const int DEFAULT_HEIGHT = 180; // value of const must be assigned directly 
+    private const int DEFAULT_WEIGHT = 70;
+    private const string DEFAULT_NAME = "Young Warrior";
+    private const int DEFAULT_AGE = 18;
+    private readonly Sword DEFAULT_SWORD_WEAPON = new Sword();
+
+    public static void GetDefaultValues(Warrior warrior)
+    {
+        Console.WriteLine($"Default Height: {DEFAULT_HEIGHT}" +
+            $"\nDefault Weight: " {DEFAULT_WEIGHT}" + 
+            $"\nDefault Name: {DEFAULT_NAME}" + 
+            $"\nDefault Age: {DEFAULT_AGE}" + 
+            $"\nDefault Weapon Damage: {Warrior.DEFAULT_SWORD_WEAPON.Damage}");
+    }
+}
+public class EntryPoint
+{
+    Warrior firstWarrior = new Warrior();
+    Warrior.GetDefaultValues(firstWarrior);
+}
+```
+
+## Staic Class (Singleton Design Pattern) and What You Can Do With It
+
+- We can have a normal class that is fully `static`
+- `static` classes cannot have instances/objects
+- `static` classes are used for something which has only one instance
+- `static` classes are used without instantiating them
+- `static` classes can only have static members, ie only `static` fields, `static` properties and `static` members
+- `static` classes can have constructors, but they are very rarely used because ingeneral you are already giving values to your fields outside the constructors
+- `Console` class which we use all the time is a static class as we use it's methods without instantiating the class
+- `static` class in C# is singleton class
+
+```C#
+public static class Tools
+{
+    public static void ColorfulWriteLine(string text, ConsoleColor color)
+    {
+        Console.ForegroundColor = color;
+        Console.WriteLine(text);
+        Console.ResetColor();
+    }
+}
+
+public class EntryPoint
+{
+    Warrior firstWarrior = new Warrior();
+    Tools.ColorfulWriteLine(firstWarrior.ID.ToString(), ConsoleColor.DarkBlue);
+    Tools.ColorfulWriteLine(firstWarrior.ID.ToString(), ConsoleColor.Red);
+    Tools.ColorfulWriteLine(firstWarrior.ID.ToString(), ConsoleColor.Green);
+}
+```
+
+## Enumerations
+
+- Enumeration is just a way to find a set of values which limit the input of a user
+- When you choose enumeration for a given input you are basically saying you can either use this or that
+- Enumerations are generally stored in a folder, Enumeration files are also class files .cs extension
+- `ConsoleColor` is an enumeration (enum System.ConsoleColor) which has predefined set of colors which we can use for console
+
+```C#
+// Create a folder Enumeartions and add a new class Faction.cs inside that folder
+namespace Enumerations
+{
+    public enum Faction
+    {
+        Default,
+        GoodGuy,
+        BadGuy
+    }
+}
+```
+
+```C#
+using Enumerations;
+
+public class Warrior
+{
+
+    // ...
+    private Faction faction;
+
+    public Faction Faction 
+    {
+        get
+        {
+            return = this.faction;
+        }
+        private set
+        {
+            this.faction = value;
+        }
+    }
+
+    // ...
+
+    public Warrior(int height, int weight, int name, Faction faction)
+    {
+        this.Height = height;
+        this.Weight = weight;
+        this.Name = Name;
+        this.Faction = faction;
+        this.Age = 18;
+        this.SwordWeapon = new Swrod();
+
+        if (this.Faction == Faction.GoodGuy) 
+        {
+            this.HealthPoints = 120;
+        }
+        else if (this.Faction == Faction.BadGuy)
+        {
+            this.HealthPoints = 100;
+        }
+    }
+
+}
+
+
+public class EntryPoint
+{
+    Warrior firstWarrior = new Warrior(150, 50, "Groot", Faction.GoodGuy);
+    Console.WriteLine(firstWarrior.HealthPoints);
+}
+```

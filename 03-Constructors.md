@@ -72,9 +72,9 @@ public class Warrrior
 
     public Warrior(int height, int weight, int name)
     {
-        this.Height = height
-        this.Weight = weight
-        this.Name = Name
+        this.Height = height;
+        this.Weight = weight;
+        this.Name = Name;
         this.Age = 18;
         this.SwordWeapon = new Swrod();
     }
